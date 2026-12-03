@@ -155,3 +155,114 @@ body .floating-enquire{
   .porter-launcher__arrow{display:none}
   .porter-launcher{gap:5px;padding-inline:5px 10px}
 }
+
+/* SIA launcher prominence | 2026-12-03 */
+.porter-root .porter-launcher {
+    box-sizing: border-box;
+    width: 264px;
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+    min-height: 76px;
+    height: auto;
+    padding: 10px 15px;
+    gap: 12px;
+    border: 1px solid #d2e8f3;
+    border-radius: 8px;
+    background: #176b91;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(7, 30, 50, .18);
+    font-family: inherit;
+    text-align: left;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+.porter-root .porter-launcher:hover {
+    background: #125677;
+    border-color: #fff;
+    color: #fff;
+    transform: none;
+}
+.porter-root .porter-launcher:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #0b2942;
+}
+.porter-root .porter-launcher .porter-launcher__figure {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+.porter-root .porter-launcher .porter-launcher__figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.porter-root .porter-launcher .porter-launcher__copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+    color: #fff;
+}
+.porter-root .porter-launcher .porter-launcher__copy strong {
+    display: block;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: #fff;
+}
+.porter-root .porter-launcher .porter-launcher__copy small {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 500;
+    color: #fff;
+    opacity: 1;
+    white-space: normal;
+}
+.porter-root .porter-launcher .porter-launcher__arrow {
+    flex: 0 0 20px;
+    width: 20px;
+    color: #fff;
+    opacity: 1;
+}
+@media (max-width: 600px) {
+    .porter-root .porter-launcher {
+        width: 208px;
+        max-width: calc(100vw - 140px);
+        min-height: 64px;
+        padding: 8px 10px;
+        gap: 8px;
+    }
+    .porter-root .porter-launcher .porter-launcher__figure {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+    .porter-root .porter-launcher .porter-launcher__copy strong {
+        font-size: 17px;
+    }
+    .porter-root .porter-launcher .porter-launcher__copy small {
+        font-size: 11px;
+    }
+    .porter-root .porter-launcher .porter-launcher__arrow {
+        flex-basis: 16px;
+        width: 16px;
+    }
+}
+@media (max-width: 360px) {
+    .porter-root .porter-launcher .porter-launcher__arrow {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .porter-root .porter-launcher {
+        transition: none;
+        animation: none;
+    }
+}
