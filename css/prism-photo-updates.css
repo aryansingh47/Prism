@@ -62,3 +62,34 @@
   .hero__slide.is-active { transform: none; }
   .hero__dot, .hero__slide-arrow { transition: none; }
 }
+
+
+/* Prism local hero photos 20261205 */
+.hero__photo .hero__slide.prism-refresh-slide-01 { background-image: url("../assets/hero-dec2026/01-desert-fort.webp"); }
+.hero__photo .hero__slide.prism-refresh-slide-02 { background-image: url("../assets/hero-dec2026/02-snowy-mountains.webp"); }
+.hero__photo .hero__slide.prism-refresh-slide-03 { background-image: url("../assets/hero-dec2026/03-hawa-mahal.webp"); }
+.hero__photo .hero__slide.prism-refresh-slide-04 { background-image: url("../assets/hero-dec2026/04-mountain-valley.webp"); }
+.hero__photo .hero__slide.prism-refresh-slide-05 { background-image: url("../assets/hero-dec2026/05-tea-estates.webp"); }
+.hero__photo .hero__slide.prism-refresh-slide-06 { background-image: url("../assets/hero-dec2026/06-high-altitude-monastery.webp"); }
+.hero__photo .hero__slide.prism-refresh-slide-07 { background-image: url("../assets/hero-dec2026/07-wildlife.webp"); }
+.hero__photo .hero__slide.prism-refresh-slide-08 { background-image: url("../assets/hero-dec2026/08-himalayan-temple.webp"); }
+.hero__photo .hero__slide.prism-refresh-slide-09 { background-image: url("../assets/hero-dec2026/09-salt-flats.webp"); }
+.hero__photo .hero__slide.prism-refresh-slide-10 { background-image: url("../assets/hero-dec2026/10-tropical-coast.webp"); }
+.hero__photo .hero__slide.prism-refresh-slide-11 { background-image: url("../assets/hero-dec2026/11-hill-lake.webp"); }
+.hero__photo .hero__slide.prism-refresh-slide-12 { background-image: url("../assets/hero-dec2026/12-himalayan-town.webp"); }
+.hero__photo[data-prism-slider] { background-image: none; background-color: #10283b; }
+.hero__photo .hero__slide[class*="prism-refresh-slide-"] {
+  background-size: cover;
+  background-position: center;
+  transform: none;
+  transition: opacity 600ms ease;
+}
+.hero__carousel-controls { flex-wrap: wrap; }
+.hero__carousel-controls .hero__dots { flex-wrap: wrap; max-width: 150px; gap: 5px; }
+.hero__carousel-controls .prism-slide-pause { flex-shrink: 0; }
+@media (max-width: 600px) {
+  .hero__carousel-controls .hero__dots { max-width: 110px; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__photo .hero__slide[class*="prism-refresh-slide-"] { transition: none; }
+}

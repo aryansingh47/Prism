@@ -458,3 +458,22 @@ body .floating-enquire{
 @media (prefers-reduced-motion: reduce) {
   .porter-root .porter-launcher.sia-floating .porter-launcher__copy { transition: none; }
 }
+
+/* Prism floating controls refresh 20261205 */
+.porter-root .porter-launcher.sia-floating { --sia-avatar-size: 116px; }
+.porter-root .porter-launcher.sia-floating .porter-launcher__figure {
+  transform-origin: center bottom;
+  transition: transform 220ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .porter-root .porter-launcher.sia-floating:hover .porter-launcher__figure {
+    transform: scale(1.12);
+  }
+}
+@media (max-width: 600px) {
+  .porter-root .porter-launcher.sia-floating { --sia-avatar-size: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .porter-root .porter-launcher.sia-floating .porter-launcher__figure { transition: none; }
+  .porter-root .porter-launcher.sia-floating:hover .porter-launcher__figure { transform: none; }
+}
