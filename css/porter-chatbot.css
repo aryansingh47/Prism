@@ -307,10 +307,6 @@ body .floating-enquire{
   box-shadow: none;
   transform: none;
 }
-.porter-root .porter-launcher.sia-floating:focus-visible {
-  outline: 3px solid #a3d9b9;
-  outline-offset: 4px;
-}
 .porter-root .porter-launcher.sia-floating .porter-launcher__figure {
   display: block;
   flex: 0 0 auto;
@@ -476,4 +472,18 @@ body .floating-enquire{
 @media (prefers-reduced-motion: reduce) {
   .porter-root .porter-launcher.sia-floating .porter-launcher__figure { transition: none; }
   .porter-root .porter-launcher.sia-floating:hover .porter-launcher__figure { transform: none; }
+}
+
+/* Prism visual cleanup 20261205 */
+/* Do not frame the floating avatar, including after pointer/focus changes. */
+.porter-root .porter-launcher.sia-floating:focus,
+.porter-root .porter-launcher.sia-floating:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* Retain a compact, high-contrast keyboard cue on the actual CTA label. */
+.porter-root .porter-launcher.sia-floating:focus-visible .sia-floating-label {
+  outline: 2px solid #071c38;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
 }
