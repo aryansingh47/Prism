@@ -1,0 +1,103 @@
+/* Prism Services: isolated flip-card styling; original cards remain the front. */
+.service-grid .service-card.prism-flip {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.prism-flip__stage { min-width: 0; flex: 1 1 auto; display: grid; }
+.prism-flip__front, .prism-flip__back { min-width: 0; }
+.prism-flip__front { display: flex; flex-direction: column; }
+.service-grid .prism-flip .prism-flip__back {
+  background: #0b263d;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 36px);
+  overflow-wrap: anywhere;
+}
+.prism-flip__eyebrow {
+  color: #b5deed;
+  font-size: .69rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.service-grid .prism-flip .prism-flip__back h3 {
+  color: #fff;
+  margin: 0;
+  font-size: clamp(1.12rem, 1.65vw, 1.48rem);
+  line-height: 1.3;
+}
+.service-grid .prism-flip .prism-flip__back p {
+  color: #f1f7fb;
+  margin: 0;
+  font-size: .94rem;
+  line-height: 1.7;
+}
+/* Both faces contribute to grid height: no clipping at large text sizes. */
+.prism-flip.is-flip-ready .prism-flip__front,
+.prism-flip.is-flip-ready .prism-flip__back {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: transform 360ms cubic-bezier(.2,.65,.3,1), visibility 0s linear;
+}
+.prism-flip.is-flip-ready .prism-flip__front { transform: perspective(1100px) rotateY(0deg); }
+.prism-flip.is-flip-ready .prism-flip__back { transform: perspective(1100px) rotateY(-180deg); visibility: hidden; transition-delay: 0s, 360ms; }
+.prism-flip.is-flip-ready.is-flipped .prism-flip__front { transform: perspective(1100px) rotateY(180deg); visibility: hidden; transition-delay: 0s, 360ms; }
+.prism-flip.is-flip-ready.is-flipped .prism-flip__back { transform: perspective(1100px) rotateY(0deg); visibility: visible; transition-delay: 0s, 0s; }
+.prism-flip.is-flip-ready :is(.prism-flip__front,.prism-flip__back)[aria-hidden="true"] { pointer-events: none; }
+/* A stationary action row avoids moving focus or the enquiry destination. */
+.service-grid .prism-flip .prism-flip__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 26px 22px;
+  margin-top: auto;
+}
+.service-grid .prism-flip .prism-flip__actions .text-link {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  font-size: .86rem;
+  line-height: 1.4;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.service-grid .prism-flip .prism-flip__toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #176e94;
+  cursor: pointer;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 750;
+  text-align: left;
+  line-height: 1.4;
+  padding: 0;
+  min-width: 0;
+  min-height: 44px;
+}
+.service-grid .prism-flip .prism-flip__toggle[hidden] { display: none !important; }
+.prism-flip__toggle:hover { text-decoration: underline; text-underline-offset: 5px; }
+.prism-flip__actions :is(button,a):focus-visible { outline: 2px solid #176e94; outline-offset: 4px; }
+@media (max-width: 420px) {
+  .service-grid .prism-flip .prism-flip__actions { padding-inline: 15px; gap: 8px; }
+  .service-grid .prism-flip .prism-flip__actions .text-link,
+  .service-grid .prism-flip .prism-flip__toggle { font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prism-flip.is-flip-ready .prism-flip__front,
+  .prism-flip.is-flip-ready .prism-flip__back,
+  .prism-flip.is-flip-ready.is-flipped .prism-flip__front,
+  .prism-flip.is-flip-ready.is-flipped .prism-flip__back { transition: none; }
+}
