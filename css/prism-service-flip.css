@@ -129,3 +129,37 @@
   justify-content: flex-end;
   text-align: right;
 }
+
+/* Prism service actions: uniform permanent underlines */
+.service-grid .service-card.prism-flip .prism-flip__actions :is(.prism-flip__toggle, .text-link) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  font-family: inherit;
+  font-weight: 750;
+  line-height: 1.4;
+  color: #176e94;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  text-decoration: none;
+}
+.service-grid .service-card.prism-flip .prism-flip__actions :is(.prism-flip__toggle, .text-link):is(:hover, :focus, :active, :visited) {
+  color: #176e94;
+  text-decoration: none;
+  border-bottom-color: currentColor;
+}
+.service-grid .service-card.prism-flip .prism-flip__actions :is(.prism-flip__toggle, .text-link)::after {
+  content: none;
+}
+/* Keep visible keyboard focus and no-JavaScript fallback. */
+.service-grid .service-card.prism-flip .prism-flip__actions :is(.prism-flip__toggle, .text-link):focus-visible {
+  outline: 2px solid #176e94;
+  outline-offset: 4px;
+}
+.service-grid .service-card.prism-flip .prism-flip__actions .prism-flip__toggle[hidden] {
+  display: none !important;
+}
