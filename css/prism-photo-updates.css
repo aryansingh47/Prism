@@ -96,11 +96,17 @@
 
 /* Prism visual cleanup 20261205 */
 /* Display the local carousel photos without the directional colour overlay. */
-.hero .hero__photo[data-prism-slider]::before,
-.hero .hero__photo[data-prism-slider]::after {
+/* Prism hero overlay: half strength 20261207 */
+/* Keep the extra pseudo-element disabled; restore the original responsive
+   ::after gradient and halve the opacity of the complete overlay. */
+.hero .hero__photo[data-prism-slider]::before {
   background: none !important;
   box-shadow: none !important;
   opacity: 0 !important;
+  pointer-events: none;
+}
+.hero .hero__photo[data-prism-slider]::after {
+  opacity: 0.5 !important;
   pointer-events: none;
 }
 /* Maintain contrast locally, rather than darkening the entire photograph. */
