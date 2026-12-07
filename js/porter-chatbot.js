@@ -279,3 +279,66 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
 })();
+
+/* SIA floating concierge | 2026-12-05 */
+;(() => {
+  'use strict';
+  const key = 'prism.sia.floating.greeted.v1';
+  let greeted = false;
+  try { greeted = sessionStorage.getItem(key) === '1'; } catch (_) { /* Storage unavailable. */ }
+  const remember = () => {
+    greeted = true;
+    try { sessionStorage.setItem(key, '1'); } catch (_) { /* Page-local fallback. */ }
+  };
+  function enhance() {
+    const launcher = document.querySelector('.porter-root .porter-launcher');
+    if (!launcher) return false;
+    if (launcher.classList.contains('sia-floating')) return true;
+    const figure = launcher.querySelector('.porter-launcher__figure');
+    const copy = launcher.querySelector('.porter-launcher__copy');
+    const heading = copy && copy.querySelector('strong');
+    const subtitle = copy && copy.querySelector('small');
+    if (!figure || !heading || !subtitle) return false;
+    // Keep the original button, avatar, handlers and ARIA state.
+    const label = document.createElement('span');
+    label.className = 'sia-floating-label';
+    label.textContent = 'Ask SIA';
+    label.setAttribute('aria-hidden', 'true');
+    const invite = document.createElement('span');
+    invite.className = 'sia-floating-invite';
+    invite.textContent = 'Let\'s chat \u2192';
+    heading.textContent = 'Hi, I\'m SIA!';
+    subtitle.textContent = 'Where shall we go next?';
+    copy.appendChild(invite);
+    launcher.appendChild(label);
+    // A stable accessible name even when the greeting is visually hidden.
+    if (!launcher.hasAttribute('aria-label')) launcher.setAttribute('aria-label', 'Ask SIA, your travel concierge');
+    launcher.classList.add('sia-floating');
+    let arrivalTimer, dismissTimer;
+    function dismiss() {
+      clearTimeout(arrivalTimer);
+      clearTimeout(dismissTimer);
+      launcher.classList.remove('sia-greeting');
+    }
+    launcher.addEventListener('click', () => { remember(); dismiss(); }, { capture: true });
+    if (!greeted) {
+      arrivalTimer = setTimeout(() => {
+        if (!launcher.isConnected || launcher.hidden || launcher.getClientRects().length === 0 ||
+            launcher.getAttribute('aria-expanded') === 'true' || document.visibilityState === 'hidden') return;
+        remember();
+        launcher.classList.add('sia-greeting');
+        dismissTimer = setTimeout(dismiss, 8000);
+      }, 3000);
+    }
+    return true;
+  }
+  // The original widget can initialise after this script executes.
+  function initialise() {
+    if (enhance()) return;
+    const observer = new MutationObserver(() => { if (enhance()) observer.disconnect(); });
+    observer.observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => observer.disconnect(), 15000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialise, { once: true });
+  else initialise();
+})();

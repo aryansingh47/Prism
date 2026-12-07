@@ -25,3 +25,17 @@
 @media(max-width:560px){:root{--header-h:69px}.container{padding-inline:18px}.section{padding-block:65px}.section-sm{padding-block:48px}.topbar{font-size:.58rem;letter-spacing:.1em}.hero{min-height:650px}.hero__content{padding-block:91px 132px}.hero h1{font-size:clamp(2.8rem,12.5vw,4.1rem)}.hero p{font-size:.95rem}.hero__bottom-inner{min-height:72px}.hero__bottom-right{display:none}.stats-ribbon__inner{grid-template-columns:repeat(2,1fr)}.stat{padding:19px 12px;border-bottom:1px solid #ccdee9}.stat:nth-child(2){border-right:0}.stat:nth-child(3),.stat:nth-child(4){border-bottom:0}.stat:first-child,.stat:nth-child(3){padding-left:0}.editorial__image img{height:350px}.editorial__tag{position:relative;bottom:auto;left:auto;width:100%;border-left:3px solid var(--blue);margin-top:-3px;padding:18px}.image-pair{padding-right:25px;padding-bottom:25px}.image-pair img:first-child{height:330px}.image-pair img:nth-child(2){height:135px;border-width:5px}.service-grid,.service-grid--two,.service-grid--three,.dest-grid,.experience-grid,.number-grid,.number-grid--four,.process,.vision-box,.feature-list,.field-row{grid-template-columns:1fr}.service-card{min-height:unset;padding:26px}.service-card__icon{margin-bottom:20px}.dest-card,.dest-grid--home .dest-card:first-child{grid-column:auto;min-height:360px}.dest-grid--home .dest-card:first-child h3{font-size:2.1rem}.dest-card__content{padding:25px}.section-head{display:block}.section-head__action{margin-top:24px}.banner{min-height:330px}.banner__inner{padding-block:75px}.category-tools{align-items:stretch}.search-box{width:100%}.contact-card{padding:24px}.quote-panel{padding:28px;gap:30px}.quote-panel img{height:230px}.footer-grid{grid-template-columns:1fr 1fr;gap:32px 20px}.footer-grid>div:first-child{grid-column:span 2}.footer-grid>div:last-child{grid-column:span 2}.footer-bottom{flex-direction:column;gap:8px}.site-footer{padding-top:60px}.floating-enquire{bottom:15px;right:15px;font-size:.76rem;padding:13px 16px}.back-to-top{right:16px;bottom:77px}.number-card{padding-top:15px}.number-card__num{margin-bottom:9px}.footer-intro{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.js .reveal{opacity:1;transform:none}}
 @media print{.topbar,.site-header,.site-footer,.floating-enquire,.back-to-top,.menu-toggle,.button{display:none!important}.section{padding:25px 0}.reveal{opacity:1;transform:none}.print-only{display:block}}
+
+/* Prism floating controls refresh 20261205 */
+/* Keep the scroll control in its original visibility state and above Enquire. */
+body .back-to-top[data-back-to-top] {
+  left: var(--prism-floating-edge, 24px) !important;
+  right: auto !important;
+  bottom: calc(22px + var(--prism-floating-height, 60px) + 14px + env(safe-area-inset-bottom, 0px)) !important;
+}
+@media (max-width: 600px) {
+  body .back-to-top[data-back-to-top] {
+    left: var(--prism-floating-edge, 12px) !important;
+    bottom: calc(12px + var(--prism-floating-height, 54px) + 14px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

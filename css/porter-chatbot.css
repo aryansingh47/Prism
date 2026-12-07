@@ -155,3 +155,335 @@ body .floating-enquire{
   .porter-launcher__arrow{display:none}
   .porter-launcher{gap:5px;padding-inline:5px 10px}
 }
+
+/* SIA launcher prominence | 2026-12-03 */
+.porter-root .porter-launcher {
+    box-sizing: border-box;
+    width: 264px;
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+    min-height: 76px;
+    height: auto;
+    padding: 10px 15px;
+    gap: 12px;
+    border: 1px solid #d2e8f3;
+    border-radius: 8px;
+    background: #176b91;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(7, 30, 50, .18);
+    font-family: inherit;
+    text-align: left;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+.porter-root .porter-launcher:hover {
+    background: #125677;
+    border-color: #fff;
+    color: #fff;
+    transform: none;
+}
+.porter-root .porter-launcher:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #0b2942;
+}
+.porter-root .porter-launcher .porter-launcher__figure {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+.porter-root .porter-launcher .porter-launcher__figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.porter-root .porter-launcher .porter-launcher__copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+    color: #fff;
+}
+.porter-root .porter-launcher .porter-launcher__copy strong {
+    display: block;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: #fff;
+}
+.porter-root .porter-launcher .porter-launcher__copy small {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 500;
+    color: #fff;
+    opacity: 1;
+    white-space: normal;
+}
+.porter-root .porter-launcher .porter-launcher__arrow {
+    flex: 0 0 20px;
+    width: 20px;
+    color: #fff;
+    opacity: 1;
+}
+@media (max-width: 600px) {
+    .porter-root .porter-launcher {
+        width: 208px;
+        max-width: calc(100vw - 140px);
+        min-height: 64px;
+        padding: 8px 10px;
+        gap: 8px;
+    }
+    .porter-root .porter-launcher .porter-launcher__figure {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+    .porter-root .porter-launcher .porter-launcher__copy strong {
+        font-size: 17px;
+    }
+    .porter-root .porter-launcher .porter-launcher__copy small {
+        font-size: 11px;
+    }
+    .porter-root .porter-launcher .porter-launcher__arrow {
+        flex-basis: 16px;
+        width: 16px;
+    }
+}
+@media (max-width: 360px) {
+    .porter-root .porter-launcher .porter-launcher__arrow {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .porter-root .porter-launcher {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* SIA floating concierge | 2026-12-05 */
+.porter-root .porter-launcher.sia-floating {
+  --sia-avatar-size: 108px;
+  --sia-launcher-green: var(--sia-green, #197753);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+  width: var(--sia-avatar-size);
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  transform: none;
+  overflow: visible;
+  cursor: pointer;
+  color: #fff;
+  font-family: inherit;
+  text-align: center;
+  transition: none;
+}
+.porter-root .porter-launcher.sia-floating[hidden] { display: none !important; }
+.porter-root .porter-launcher.sia-floating:hover,
+.porter-root .porter-launcher.sia-floating:active,
+.porter-root .porter-launcher.sia-floating:focus {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+.porter-root .porter-launcher.sia-floating .porter-launcher__figure {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--sia-avatar-size);
+  height: var(--sia-avatar-size);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.porter-root .porter-launcher.sia-floating .porter-launcher__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.porter-root .porter-launcher.sia-floating .sia-floating-label {
+  display: block;
+  box-sizing: border-box;
+  min-width: 76px;
+  padding: 5px 12px;
+  border-radius: 5px;
+  background: var(--sia-launcher-green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-align: center;
+}
+.porter-root .porter-launcher.sia-floating .porter-launcher__arrow {
+  display: none;
+}
+.porter-root .porter-launcher.sia-floating .porter-launcher__copy {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  left: auto;
+  bottom: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 218px;
+  max-width: calc(100vw - 140px);
+  min-width: 0;
+  padding: 13px 15px;
+  margin: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sia-launcher-green);
+  color: #fff;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(6px, -50%);
+  transition: opacity 300ms ease, transform 300ms ease, visibility 300ms;
+}
+/* Invisible bridge prevents a gap between the avatar and its greeting. */
+.porter-root .porter-launcher.sia-floating .porter-launcher__copy::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 8px;
+}
+.porter-root .porter-launcher.sia-floating .porter-launcher__copy strong {
+  display: block;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.porter-root .porter-launcher.sia-floating .porter-launcher__copy small {
+  display: block;
+  margin: 0;
+  color: #e4f4e9;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: normal;
+  opacity: 1;
+}
+.porter-root .porter-launcher.sia-floating .sia-floating-invite {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
+}
+.porter-root .porter-launcher.sia-floating.sia-greeting .porter-launcher__copy,
+.porter-root .porter-launcher.sia-floating:focus-visible .porter-launcher__copy {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(0, -50%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .porter-root .porter-launcher.sia-floating:hover .porter-launcher__copy {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(0, -50%);
+  }
+}
+@media (max-width: 600px) {
+  .porter-root .porter-launcher.sia-floating { --sia-avatar-size: 84px; }
+  /* Above the avatar so the Enquire button remains accessible. */
+  .porter-root .porter-launcher.sia-floating .porter-launcher__copy {
+    top: auto;
+    right: 0;
+    bottom: calc(100% + 8px);
+    width: min(218px, calc(100vw - 32px));
+    max-width: none;
+    transform: translateY(6px);
+  }
+  .porter-root .porter-launcher.sia-floating .porter-launcher__copy::after {
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 8px;
+  }
+  .porter-root .porter-launcher.sia-floating.sia-greeting .porter-launcher__copy,
+  .porter-root .porter-launcher.sia-floating:focus-visible .porter-launcher__copy {
+    transform: translateY(0);
+  }
+}
+@media (max-width: 600px) and (hover: hover) and (pointer: fine) {
+  .porter-root .porter-launcher.sia-floating:hover .porter-launcher__copy {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .porter-root .porter-launcher.sia-floating .porter-launcher__copy { transition: none; }
+}
+
+/* Prism floating controls refresh 20261205 */
+.porter-root .porter-launcher.sia-floating { --sia-avatar-size: 116px; }
+.porter-root .porter-launcher.sia-floating .porter-launcher__figure {
+  transform-origin: center bottom;
+  transition: transform 220ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .porter-root .porter-launcher.sia-floating:hover .porter-launcher__figure {
+    transform: scale(1.12);
+  }
+}
+@media (max-width: 600px) {
+  .porter-root .porter-launcher.sia-floating { --sia-avatar-size: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .porter-root .porter-launcher.sia-floating .porter-launcher__figure { transition: none; }
+  .porter-root .porter-launcher.sia-floating:hover .porter-launcher__figure { transform: none; }
+}
+
+/* Prism visual cleanup 20261205 */
+/* Do not frame the floating avatar, including after pointer/focus changes. */
+.porter-root .porter-launcher.sia-floating:focus,
+.porter-root .porter-launcher.sia-floating:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* Retain a compact, high-contrast keyboard cue on the actual CTA label. */
+.porter-root .porter-launcher.sia-floating:focus-visible .sia-floating-label {
+  outline: 2px solid #071c38;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
