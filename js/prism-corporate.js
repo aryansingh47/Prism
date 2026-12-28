@@ -1,75 +1,49 @@
 (() => {
   'use strict';
-  const card = document.getElementById('corporate');
-  const back = document.getElementById('service-detail-corporate');
-  if (card && back) {
-    const track = back.querySelector('.pc-slides');
-    const nav = back.querySelector('.pc-nav');
-    const toggle = card.querySelector('.prism-flip__toggle');
-    const discuss = card.querySelector('.prism-flip__actions a');
-    const original = discuss.getAttribute('href');
-    const slides = Array.from(track.children);
-    let current = 0;
-
-    function show(index) {
-      current = (index + slides.length) % slides.length;
-      if (track.contains(document.activeElement)) nav.querySelector('button').focus();
-      slides.forEach((slide, i) => { slide.inert = i !== current; });
-      const active = slides[current];
-      nav.querySelector('[role="status"]').textContent =
-        active.dataset.title + ' · ' + (current + 1) + ' / ' + slides.length;
-      discuss.href = active.getAttribute('href') || original;
-    }
-
-    nav.querySelectorAll('button').forEach(button => {
-      button.addEventListener('click', () => show(current + Number(button.dataset.step)));
-    });
-    card.addEventListener('keydown', event => {
-      if (back.inert || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        event.preventDefault();
-        show(current + (event.key === 'ArrowRight' ? 1 : -1));
-      }
-    });
-
-    let start;
-    track.addEventListener('touchstart', event => {
-      start = event.touches.length === 1 ? event.touches[0] : null;
-    }, { passive: true });
-    track.addEventListener('touchcancel', () => { start = null; });
-    track.addEventListener('touchend', event => {
-      if (!start) return;
-      const end = event.changedTouches[0];
-      const dx = end.clientX - start.clientX;
-      const dy = end.clientY - start.clientY;
-      start = null;
-      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
-      if (event.cancelable) event.preventDefault();
-      show(current + (dx < 0 ? 1 : -1));
-    }, { passive: false });
-
-    // The existing flip script owns both the toggle and Escape key.
-    new MutationObserver(() => {
-      if (toggle.getAttribute('aria-expanded') === 'true') show(0);
-      else discuss.setAttribute('href', original);
-    }).observe(toggle, { attributes: true, attributeFilter: ['aria-expanded'] });
-    show(0);
-    discuss.setAttribute('href', original);
-    back.classList.add('pc-ready');
-    nav.hidden = false;
-    return;
-  }
-
   const params = new URLSearchParams(location.search);
-  const interest = document.getElementById('p-interest');
-  const message = document.getElementById('p-message');
-  if (!interest || !message || params.has('package')) return;
+  const form = document.getElementById('prism-travel-form');
+  if (!form || params.has('package')) return;
+  const service = params.get('corporate');
   const choice = new Map([
     ['business', ['Corporate travel', 'a business trip']],
     ['retreats', ['MICE / events', 'a corporate retreat']],
-    ['offsites', ['MICE / events', 'a team offsite']]
-  ]).get(params.get('corporate'));
-  if (!choice || interest.value || message.value.trim()) return;
-  interest.value = choice[0];
-  message.value = 'I would like help planning ' + choice[1] + '. ';
+    ['offsites', ['MICE / events', 'a team offsite']],
+    ['mice', ['MICE / events', 'a corporate event']]
+  ]).get(service);
+  if (!choice) return;
+  const fields = form.elements;
+  if (fields.interest.value || fields.message.value.trim()) return;
+  fields.interest.value = choice[0];
+  fields.message.value = 'I would like help planning ' + choice[1] + '. ';
+  if (!params.has('brief')) return;
+  let brief;
+  try {
+    brief = JSON.parse(sessionStorage.getItem('prism:brief'));
+    sessionStorage.removeItem('prism:brief');
+  } catch { return; }
+  if (!brief || brief.service !== service || Date.now() - brief.at > 600000) return;
+  fields.message.value = brief.message + '\n';
+  for (const [key, value] of Object.entries({
+    departure_city:brief.origin, destination:brief.place,
+    start_date:brief.start, end_date:brief.finish
+  })) {
+    if (value && !fields[key].value) fields[key].value = value;
+  }
+  const count = fields.adults;
+  if (brief.size > 0 && brief.size <= Number(count.max)) count.value = brief.size;
+  const note = document.createElement('p');
+  note.className = 'pkg-enquiry-context';
+  note.setAttribute('role','status');
+  note.textContent = 'Your brief is in “Tell us more”. Please check the dates and traveller numbers before sending.';
+  if (brief.size > Number(count.max)) {
+    note.textContent = 'Your full group of ' + brief.size + ' is in “Tell us more”. The traveller fields below cover the organising party only. Please confirm their numbers.';
+    count.value = '';
+    count.placeholder = 'Organisers only';
+    form.querySelector('label[for="p-adults"]').prepend('Organising party · ');
+    form.querySelector('label[for="p-children"]').prepend('Organising party · ');
+    const reminder = document.createElement('p');
+    reminder.textContent = 'Full group: ' + brief.size + '. Enter only the number of organisers travelling below.';
+    count.closest('.prism-field').prepend(reminder);
+  }
+  form.before(note);
 })();
