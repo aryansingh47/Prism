@@ -1,33 +1,58 @@
 (() => {
   'use strict';
-  const gallery = document.querySelector('.bz-gallery');
+  const gallery = document.querySelector('.bz-stage');
   if (gallery) {
-    const frame = gallery.querySelector('.bz-frame');
+    const frame = gallery.querySelector('.bz-images');
+    const copy = gallery.querySelectorAll('.bz-stack');
     const slides = [...frame.children];
     const play = gallery.querySelector('[data-play]');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let index = 0, paused = motion.matches, hover = false, visible = true, timer, start;
     function schedule() {
       clearTimeout(timer);
-      play.textContent = paused ? '▶︎' : 'Ⅱ';
+      play.classList.toggle('is-paused', paused);
       play.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
       if (!paused && visible && !hover && !document.hidden)
-        timer = setTimeout(() => show(index + 1), 6000);
+        timer = setTimeout(() => show(target + 1), 6000);
     }
-    function show(next) {
-      index = (next + slides.length) % slides.length;
-      slides.forEach((slide, i) => {
-        slide.inert = i !== index;
-        slide.setAttribute('aria-hidden', String(i !== index));
-      });
-      gallery.querySelector('[data-caption]').textContent = slides[index].dataset.label;
-      gallery.querySelector('.bz-meter b').style.transform = 'translateX(' + index * 100 + '%)';
+    let request = 0, target = 0;
+    function load(i) {
+      const image = slides[i];
+      if (!image.src) image.src = image.dataset.src;
+      return image;
+    }
+    async function show(next) {
+      clearTimeout(timer);
+      const token = ++request;
+      target = (next + slides.length) % slides.length;
+      const image = load(target);
+      if (target !== index) {
+        try {
+          await image.decode();
+        } catch {
+          // Keep the current image and copy together if the next file fails.
+          if (token === request) schedule();
+          return;
+        }
+      }
+      if (token !== request) return;
+      index = target;
+      for (const group of [frame, ...copy]) {
+        Array.from(group.children).forEach((item, i) =>
+          item.setAttribute('aria-hidden', String(i !== index)));
+      }
+      const caption = gallery.querySelector('[data-caption]');
+      caption.textContent = String(index + 1).padStart(2, '0') + ' / ' + slides.length;
+      const meter = gallery.querySelector('.bz-meter b');
+      meter.style.width = 100 / slides.length + '%';
+      meter.style.transform = 'translateX(' + index * 100 + '%)';
+      load((index + 1) % slides.length);
       schedule();
     }
     function move(step) {
       paused = true;
       gallery.querySelector('[data-caption]').setAttribute('aria-live','polite');
-      show(index + step);
+      show(target + step);
     }
     gallery.querySelectorAll('[data-move]').forEach(btn =>
       btn.addEventListener('click', () => move(Number(btn.dataset.move))));
@@ -39,20 +64,18 @@
     gallery.addEventListener('keydown', e => {
       if (e.altKey || e.ctrlKey || e.metaKey || !['ArrowRight','ArrowLeft'].includes(e.key)) return;
       e.preventDefault();
-      const linkFocused = frame.contains(document.activeElement);
       move(e.key === 'ArrowRight' ? 1 : -1);
-      if (linkFocused) slides[index].focus({preventScroll:true});
     });
     gallery.addEventListener('focusin', e => {
       if (e.target !== play) { paused = true; schedule(); }
     });
-    frame.addEventListener('mouseenter', () => { hover = true; schedule(); });
-    frame.addEventListener('mouseleave', () => { hover = false; schedule(); });
-    frame.addEventListener('touchstart', e => {
+    gallery.querySelector('.bz-controls').addEventListener('mouseenter', () => { hover = true; schedule(); });
+    gallery.querySelector('.bz-controls').addEventListener('mouseleave', () => { hover = false; schedule(); });
+    gallery.addEventListener('touchstart', e => {
       start = e.touches.length === 1 ? e.touches[0] : null;
     }, {passive:true});
-    frame.addEventListener('touchcancel', () => { start = null; });
-    frame.addEventListener('touchend', e => {
+    gallery.addEventListener('touchcancel', () => { start = null; });
+    gallery.addEventListener('touchend', e => {
       if (!start) return;
       const dx = e.changedTouches[0].clientX - start.clientX;
       const dy = e.changedTouches[0].clientY - start.clientY;
@@ -67,7 +90,6 @@
       visible = entry.isIntersecting;
       schedule();
     }).observe(gallery);
-    gallery.classList.add('bz-ready');
     gallery.querySelector('.bz-controls').hidden = false;
     show(0);
   }
