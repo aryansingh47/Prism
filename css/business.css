@@ -26,7 +26,7 @@
 .bz-meter b { display:block; background:var(--gold); width:10%; height:100%; transition:transform .5s }
 .bz-stage { position:relative; isolation:isolate; overflow:hidden; color:white; background:var(--deep); padding:clamp(66px,8vw,136px) 0 }
 .bz-stage img,.bz-stage:before { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; z-index:-2 }
-.bz-stage:before { content:""; background:linear-gradient(90deg,#04182efc 0%,#04182ed9 42%,#04182e99 61%,#04182e29 94%),linear-gradient(0deg,#04182e66,transparent); z-index:-1 }
+.bz-stage:before { content:""; opacity:.25; background:linear-gradient(90deg,#04182efc 0%,#04182ed9 42%,#04182e99 61%,#04182e29 94%),linear-gradient(0deg,#04182e66,transparent); z-index:-1 }
 /* Stack all captions in one cell so the actions stay still during rotation. */
 .bz-stage { touch-action:pan-y pinch-zoom; padding-bottom:clamp(108px,8vw,136px) }
 .bz-stage .container { position:relative }
